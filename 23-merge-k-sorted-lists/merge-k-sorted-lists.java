@@ -10,32 +10,24 @@
  */
 class Solution {
     public ListNode mergeKLists(ListNode[] lists) {
-        ListNode ans=null;
-        ListNode head=null;
-        while(true){
-            int min=Integer.MAX_VALUE;
-            int minIndex=0;
-        for(int i=0;i<lists.length;i++){
-            if(lists[i]!=null){
-                if(lists[i].val<=min){
-                    min=lists[i].val;
-                    minIndex=i;
-                }
+        if(lists.length==0)return null;
+        PriorityQueue<ListNode> pq=new PriorityQueue<>((a,b)->Integer.compare(a.val,b.val));
+        for(ListNode node:lists){
+            if(node!=null){
+                pq.offer(node);
             }
         }
-        if(min==Integer.MAX_VALUE){
-            return head;
-            
-        }
-        if(ans==null){ans=lists[minIndex];
-        head=ans;}
-        else{
-            ans.next=lists[minIndex];
-            ans=ans.next;
+        ListNode ans=new ListNode(0);
+        ListNode temp=ans;
+        while(!pq.isEmpty()){
+            ListNode x=pq.poll();
+            temp.next=x;
+            temp=temp.next;
+            if(x.next!=null){
+                pq.offer(x.next);
             }
-        
-        lists[minIndex]=lists[minIndex].next;
         }
+        return ans.next;
         
     }
 }
